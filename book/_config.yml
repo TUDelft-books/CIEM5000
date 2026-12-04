@@ -10,6 +10,10 @@ html:
   baseurl :  "https://oit.tudelft.nl/CIEM5000/2027/" #Replace this with your own URL
 
 sphinx:
+  local_extensions:
+    image_checker: _ext/
+    html_linkcheck: _ext/
+    changelog_notifications: _ext/
   config:
     html_js_files:
     - https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js
@@ -32,25 +36,37 @@ sphinx:
       announcement: "<p>This book is not the version shared with students. That one is available here <a href='https://oit.tudelft.nl/CIEM5000/2027/' style='color: cyan;'>oit.tudelft.nl/CIEM5000/2026/</a></p>"
     keep_warnings: true
 # END REMOVE-FROM-RELEASE
+    nitpicky: true                                   # Enables warnings for all references where the target cannot be found, configuration part of Sphinx (https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-nitpicky)
     html_show_copyright: false
     html_static_path: ["figures"] # add folders that contain files that need to be included, such as the location of the logo(s)
-    mathjax3_config:
-      chtml: {
-        mtextInheritFont: true # To typeset text within math prettier
+    katex_prerender: true
+    katex_inherit_font: true
+    katex_options: |
+      {
+        trust: true,
+        strict: false,
+        macros: {
+          "\\mrm": "\\mathrm",
+          "\\mymat": "\\left[ \\begin{matrix} #1 \\end{matrix} \\right]",
+          "\\cA": "\\htmlClass{cA}{#1}",
+          "\\cB": "\\htmlClass{cB}{#1}",
+          "\\cE": "\\htmlClass{cE}{#1}",
+          "\\cI": "\\htmlClass{cI}{#1}"
+        }
+        
       }
-      tex:
-        macros:
-          "mrm": "\\mathrm"
-          "mymat[1]": "\\left[ \\begin{matrix} #1 \\end{matrix} \\right]"
+    git_last_updated_timezone: 'Europe/Amsterdam'    # Sets local timezone for last updated date, otherwise uses local time zone of build, configuration part of Sphinx-Last-Updated-by-Git (https://github.com/TeachBooks/sphinx-last-updated-by-git)
+    tippy_enable_mathjax: false
     named_colors_custom_colors: {'cA':[1,113,136],'cB':[195,49,47],'cE':[0,163,144],'cI':[235,114,70]}
     tud_change_titlesize: false
+    myst_links_external_new_tab: true
+    myst_linkify_fuzzy_links: false
           
   extra_extensions:
-    - sphinx.ext.extlinks
     - teachbooks_favourites
     - sphinx_tudelft_theme
     - sphinx_apa_references
-    - sphinx_sticky_margin
+    - sphinxcontrib.katex
 
 bibtex_bibfiles: 
   - references.bib

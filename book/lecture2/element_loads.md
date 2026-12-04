@@ -42,9 +42,9 @@ Effectively, we converted the continuous load to an equivalent nodal load.
 
 This influences the nodal equilibrium (in the global coordinate system) too:
 
-$$\begin{align} -\sum_e\mathbf{f}^e + \mathbf{f}_\text{nodal}& = \mathbf{0}\\
+$$\begin{align*} -\sum_e\mathbf{f}^e + \mathbf{f}_\text{nodal}& = \mathbf{0}\\
 -\sum_e\left(\mathbf{K}^e\mathbf{u}^e \cA{-\mathbf{f}_\mathrm{eq}^e}\right) + \mathbf{f}_\mathrm{nodal}& = \mathbf{0}\\
-\sum_e\mathbf{f}^e& = \mathbf{f}_\text{nodal} + \cA{\sum_e\mathbf{f}_\mathrm{eq}^e} \end{align}$$
+\sum_e\mathbf{f}^e& = \mathbf{f}_\text{nodal} + \cA{\sum_e\mathbf{f}_\mathrm{eq}^e} \end{align*}$$
 
 This means that we can calculate all the equivalent nodal loads separately and add them to the nodal loads. Please note that all these forces should be in the global coordinate system: $\cA{\mathbf{f}_\mathrm{eq}} = \mathbf{T}^\mathrm{T}\cB{\bar{\mathbf{f}}_\mathrm{eq}}$
 
