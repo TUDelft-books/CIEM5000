@@ -4,22 +4,26 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.16.2
+    jupytext_version: 1.17.2
 kernelspec:
   display_name: base
   language: python
   name: python3
 ---
 
-# Beam
+```{margin}
 
 ::::::{attention}
-This page shows a preview of the assignment. Please fork and clone the assignment to work on it locally from [GitHub](https://github.com/CIEM5000-2025/practice-assignments)
+This page shows a preview of the assignment. Please fork and clone the assignment to work on it locally from [GitHub](https://github.com/CIEM5000-2026/practice-assignments)
 ::::::
 
-::::::{versionadded} v1.2.0 After workshop 2
-Solutions in text and downloads 
+::::::{versionadded} v2026.2.0 After workshop 2
+Solutions additional assignments  in text and downloads 
 ::::::
+
+```
+
+# Beam
 
 ```{custom_download_link} ./beam_stripped.ipynb
 :text: ".ipynb"
@@ -36,12 +40,12 @@ Solutions in text and downloads
 :replace_default: "False"
 ```
 
-```{custom_download_link} https://github.com/CIEM5000-2025/practice-assignments
+```{custom_download_link} https://github.com/CIEM5000-2026/practice-assignments
 :text: "All files practice assignments"
 :replace_default: "False"
 ```
 
-```{custom_download_link} https://github.com/CIEM5000-2025/practice-assignments/tree/solution_additional_exercises
+```{custom_download_link} https://github.com/CIEM5000-2026/practice-assignments/tree/solution_additional_exercises
 :text: "All files practice assignments with solutions additional exercises"
 :replace_default: "False"
 ```
@@ -49,6 +53,7 @@ Solutions in text and downloads
 Given is the following beam {cite:p}`additional_Hans`:
 
 ```{figure} https://raw.githubusercontent.com/ibcmrocha/public/main/beam.png
+:class: sticky-margin
 :align: center
 :width: 400
 ```
@@ -74,7 +79,7 @@ Solve this problem.
 
 import matplotlib as plt
 import numpy as np
-sys.path.insert(1, '/matrixmethod_solution_2')
+sys.path.insert(1, '/matrixmethod_solution')
 import matrixmethod_solution as mm
 %config InlineBackend.figure_formats = ['svg']
 ```
@@ -84,7 +89,7 @@ import matrixmethod_solution as mm
 
 import matplotlib as plt
 import numpy as np
-import matrixmethod_solution_2 as mm
+import matrixmethod_solution as mm
 %config InlineBackend.figure_formats = ['svg']
 ```
 

@@ -4,22 +4,26 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.16.2
+    jupytext_version: 1.17.2
 kernelspec:
   display_name: base
   language: python
   name: python3
 ---
 
-# Apply
+```{margin}
 
 ::::::{attention}
-This page shows a preview of the assignment. Please fork and clone the assignment to work on it locally from [GitHub](https://github.com/CIEM5000-2025/practice-assignments)
+This page shows a preview of the assignment. Please fork and clone the assignment to work on it locally from [GitHub](https://github.com/CIEM5000-2026/practice-assignments)
 ::::::
 
-::::::{versionadded} v1.2.0 After workshop 2
-Solutions in text and downloads 
+::::::{versionadded} v2026.2.0 After workshop 2
+Solutions workshop 2 in text and downloads 
 ::::::
+
+```
+
+# Apply
 
 In this notebook you will solve a 2-element frame at the end of the notebook.
 
@@ -44,12 +48,12 @@ Our matrix method implementation is now completely stored in a local package, co
 :replace_default: "False"
 ```
 
-```{custom_download_link} https://github.com/CIEM5000-2025/practice-assignments
+```{custom_download_link} https://github.com/CIEM5000-2026/practice-assignments
 :text: "All files practice assignments"
 :replace_default: "False"
 ```
 
-```{custom_download_link} https://github.com/CIEM5000-2025/practice-assignments/tree/solution_workshop_2
+```{custom_download_link} https://github.com/CIEM5000-2026/practice-assignments/tree/solution_workshop_2
 :text: "All files practice assignments with solutions workshop 2"
 :replace_default: "False"
 ```
@@ -60,6 +64,7 @@ Our matrix method implementation is now completely stored in a local package, co
 +++
 
 ```{figure} https://raw.githubusercontent.com/ibcmrocha/public/main/twoelemframe.png
+:class: sticky-margin
 :align: center
 :width: 400
 ```
@@ -72,7 +77,7 @@ With:
 - $L = 5$
 - $\bar\varphi = 0.15$
 
-```{exercise-start}
+```{exercise-start} Workshop 2 - Apply
 :label: exercise_ws_2
 :nonumber: true
 
@@ -128,6 +133,7 @@ for elem in elems:
 :class: dropdown
 
 For the given parameter values, if your implementation is fully correct, you should get the following nodal displacements and support reactions:
+
 $$
 \mathbf{u}_\mathrm{free} = \left[-0.09274451, -0.13310939,  0.51159348, -0.01644455\right]
 $$

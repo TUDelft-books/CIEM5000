@@ -4,22 +4,26 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.16.2
+    jupytext_version: 1.17.2
 kernelspec:
   display_name: base
   language: python
   name: python3
 ---
 
-# Implementation
-  
+```{margin}
+
 ::::::{attention}
-This page shows a preview of the assignment. Please fork and clone the assignment to work on it locally from [GitHub](https://github.com/CIEM5000-2025/practice-assignments)
+This page shows a preview of the assignment. Please fork and clone the assignment to work on it locally from [GitHub](https://github.com/CIEM5000-2026/practice-assignments)
 ::::::
 
-::::::{versionadded} v1.2.0 After workshop 2
-Solutions in text and downloads 
+::::::{versionadded} v2026.2.0 After workshop 2
+Solutions workshop 2 in text and downloads 
 ::::::
+
+```
+
+# Implementation
 
 In this notebook you will continue to implement the matrix method and check it with some sanity checks.
 
@@ -40,12 +44,12 @@ In this notebook you will continue to implement the matrix method and check it w
 :replace_default: "False"
 ```
 
-```{custom_download_link} https://github.com/CIEM5000-2025/practice-assignments
+```{custom_download_link} https://github.com/CIEM5000-2026/practice-assignments
 :text: "All files practice assignments"
 :replace_default: "False"
 ```
 
-```{custom_download_link} https://github.com/CIEM5000-2025/practice-assignments/tree/solution_workshop_2
+```{custom_download_link} https://github.com/CIEM5000-2026/practice-assignments/tree/solution_workshop_2
 :text: "All files practice assignments with solutions workshop 2"
 :replace_default: "False"
 ```
@@ -98,10 +102,10 @@ The `Node` class from last week is unchanged and complete
 ## 2. The Element class
 
 The implementation is incomplete:
-- The function `add_distributed_load` should compute the equivalent load vector for a constant load $q$ and moves those loads to the nodes belonging to the element. Remember to use the `add_load` function of the `Node` class to store the equivalent loads (remember we have two nodes per element). Also keep local/global transformations in mind and store `self.q = q` for later use;
+- The function `add_distributed_load` should compute the equivalent load vector for a constant load $q$ in $\bar x$ and $\bar z$ direction (we'll ignore a distributed moment load now) and moves those loads to the nodes belonging to the element. Remember to use the `add_load` function of the `Node` class to store the equivalent loads (remember we have two nodes per element). Also keep local/global transformations in mind and store `self.q = q` for later use;
 - The function `bending_moments` receives the nodal displacements of the element in the global coordinate system (`u_global`) and uses it to compute the value of the bending moment at `num_points` equally-spaced points along the element length. Keep local/global transformations in mind and use the ODE approach in SymPy / Maple / pen and paper to compute an expression for $M$. Do the same for for $w$ in the function `full_displacement`.
 
-```{exercise} 2.1
+```{exercise} Workshop 2 - 2.1
 :label: 2_exercise2.1
 :nonumber: true
 :class: exercise
@@ -109,8 +113,8 @@ The implementation is incomplete:
 Add the missing pieces to the code, before you perform the checks below.
 ```
 
-````{solution} 2_exercise2.1
-:class: dropdown
+````{admonition} Solution
+:class: solution
 
 For the code implementations see `./matrixmethod/elements.py`:
 - [`add_distributed_load`](2_exercise2_1_py_1)
@@ -129,7 +133,7 @@ Having made your implementations, it is now time to verify the first addition of
 
 Choose appropriate values yourself.
 
-```{exercise-start} 2.2
+```{exercise-start} Workshop 2 - 2.2
 :label: 2_exercise2.2
 :nonumber: true
 :class: exercise
@@ -149,7 +153,6 @@ print(#YOUR ELEMENT HERE
 ```
 
 ```{solution-start} 2_exercise2.2
-:class: dropdown
 ```
 
 ```{code-cell} ipython3
@@ -187,7 +190,7 @@ print(elem)
 ```{solution-end}
 ```
 
-```{exercise-start} 2.3
+```{exercise-start} Workshop 2 - 2.3
 :label: 2_exercise2.3
 :nonumber: true
 :class: exercise
@@ -203,7 +206,6 @@ Now solve the nodal displacements. Once you are done, compare the rotation at th
 ```
 
 ```{solution-start} 2_exercise2.3
-:class: dropdown
 ```
 
 ```{code-cell} ipython3
@@ -233,7 +235,7 @@ The rotations corresponds with the forget-me-not solution $\cfrac{qL^3}{24\cdot 
 ```
 
 
-```{exercise-start} 2.4
+```{exercise-start} Workshop 2 - 2.4
 :label: 2_exercise2.4
 :nonumber: true
 :class: exercise
@@ -250,7 +252,6 @@ u_elem = con.full_disp(#YOUR CODE HERE)
 ```
 
 ```{solution-start} 2_exercise2.4
-:class: dropdown
 ```
 
 ```{code-cell} ipython3
@@ -268,7 +269,7 @@ elem.plot_moment_diagram(u_elem,num_points=51)
 ```{solution-end}
 ```
 
-```{exercise-start} 2.5
+```{exercise-start} Workshop 2 - 2.5
 :label: 2_exercise2.5
 :nonumber: true
 :class: exercise
@@ -284,7 +285,6 @@ Calculate the deflection at midspan and plot the deflected structure using `plot
 ```
 
 ```{solution-start} 2_exercise2.5
-:class: dropdown
 ```
 
 ```{code-cell} ipython3
@@ -307,7 +307,7 @@ We're going to expand our Constrainer class, but the implementation is incomplet
 - The constrainer class should be able to handle non-zero boundary conditions too. `constrain` should be adapted to do so + the docstring of the class itself. Furthermore, the assert statement of `fix_dof` should be removed.
 - The function `support_reactions` is incomplete. Since the constrainer is always first going to get `constrain` called, here we already have access to `self.free_dofs`. Together with `self.cons_dofs`, you should have all you need to compute reactions. Note that `f` is also passed as argument. Make sure you take into account the contribution of equivalent element loads that go directly into the supports without deforming the structure.
 
-```{exercise} 3.1
+```{exercise} Workshop 2 - 3.1
 :label: 2_exercise3.1
 :nonumber: true
 :class: exercise
@@ -316,8 +316,8 @@ Add the missing pieces to the code and docstring, before you perform the checks 
 
 ```
 
-````{solution} 2_exercise3.1
-:class: dropdown
+````{admonition} Solution
+:class: solution
 
 For the code implementations see `./matrixmethod/constrainer.py`:
 - [`constrain`](2_exercise3_1_py_1)
@@ -336,7 +336,7 @@ We're going to verify our implementation. Therefore, we're going to solve an ext
 Choose appropriate values yourself.
 
 
-```{exercise-start} 3.2
+```{exercise-start} Workshop 2 - 3.2
 :label: 2_exercise3.2
 :nonumber: true
 :class: exercise
@@ -354,7 +354,6 @@ Use the code blocks below to set up and solve this problem and check the require
 ```
 
 ```{solution-start} 2_exercise3.2
-:class: dropdown
 ```
 
 - The displacements will be zero, as everything is fixed
@@ -414,7 +413,7 @@ Again, we're going to verify our implementation. Therefore, we're going solve a 
 
 Choose appropriate values yourself.
 
-```{exercise-start} 3.3
+```{exercise-start} Workshop 2 - 3.3
 :label: 2_exercise3.3
 :nonumber: true
 :class: exercise
@@ -430,7 +429,6 @@ Use the code blocks below to set up and solve this problem and check the require
 ```
 
 ```{solution-start} 2_exercise3.3
-:class: dropdown
 ```
 
 ```{code-cell} ipython3

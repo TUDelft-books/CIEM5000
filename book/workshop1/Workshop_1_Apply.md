@@ -4,22 +4,26 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.16.2
+    jupytext_version: 1.17.2
 kernelspec:
   display_name: base
   language: python
   name: python3
 ---
 
-# Apply
+```{margin}
 
 ::::::{attention}
-This page shows a preview of the assignment. Please fork and clone the assignment to work on it locally from [GitHub](https://github.com/CIEM5000-2025/practice-assignments)
+This page shows a preview of the assignment. Please fork and clone the assignment to work on it locally from [GitHub](https://github.com/CIEM5000-2026/practice-assignments)
 ::::::
 
-::::::{versionadded} v1.1.0 After workshop 1
-Solutions in text and downloads 
+::::::{versionadded} v2026.1.0 After workshop 1
+Solutions workshop 1 in text and downloads 
 ::::::
+
+```
+
+# Apply
 
 In this notebook you will work on a homework assignment involving a Vierendeel frame.
 
@@ -44,12 +48,12 @@ Our matrix method implementation is now completely stored in a local package, co
 :replace_default: "False"
 ```
 
-```{custom_download_link} https://github.com/CIEM5000-2025/practice-assignments
+```{custom_download_link} https://github.com/CIEM5000-2026/practice-assignments
 :text: "All files practice assignments"
 :replace_default: "False"
 ```
 
-```{custom_download_link} https://github.com/CIEM5000-2025/practice-assignments/tree/solution_workshop_1
+```{custom_download_link} https://github.com/CIEM5000-2026/practice-assignments/tree/solution_workshop_1
 :text: "All files practice assignments solutions workshop 1"
 :replace_default: "False"
 ```
@@ -61,6 +65,7 @@ Our matrix method implementation is now completely stored in a local package, co
 +++
 
 ```{figure} https://raw.githubusercontent.com/ibcmrocha/public/main/vierendeel.png
+:class: sticky-margin
 :align: center
 :width: 400
 ```
@@ -82,7 +87,7 @@ $$
 k = \frac{24}{h\left(\displaystyle\frac{h}{EI_k}+\frac{b}{EI_r}\right)}
 $$
 
-```{exercise-start}
+```{exercise-start} Workshop 1 - Apply
 :label: exercise_ws_1
 :nonumber: true
 

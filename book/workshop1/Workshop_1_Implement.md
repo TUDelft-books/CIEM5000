@@ -4,28 +4,32 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.16.2
+    jupytext_version: 1.17.2
 kernelspec:
   display_name: base
   language: python
   name: python3
 ---
 
-# Implementation
+```{margin}
 
 ::::::{attention}
-This page shows a preview of the assignment. Please fork and clone the assignment to work on it locally from [GitHub](https://github.com/CIEM5000-2025/practice-assignments)
+This page shows a preview of the assignment. Please fork and clone the assignment to work on it locally from [GitHub](https://github.com/CIEM5000-2026/practice-assignments)
 ::::::
 
-::::::{versionadded} v1.1.0 After workshop 1
-Solutions in text and downloads 
+::::::{versionadded} v2026.1.0 After workshop 1
+Solutions workshop 1 in text and downloads 
 ::::::
+
+```
+
+# Implementation
 
 In this notebook you will implement the matrix method and check it with some sanity checks.
 
 +++
 
-Our matrix method implementation is now completely stored in a local package, consisting of three classes. If you need a refresher on how to code with Classes and Objects, refer to the [section on Object Oriented Programming in the MUDE-book](https://mude.citg.tudelft.nl/2024/book/external/learn-programming/book/python/oop/classes.html), with additionally [programming assignment 1.7](https://mude.citg.tudelft.nl/2024/files/Week_1_7/PA_1_7_classy_distributions.html)
+Our matrix method implementation is now completely stored in a local package, consisting of three classes. If you need a refresher on how to code with Classes and Objects, refer to the [section on Object Oriented Programming in the MUDE-book](https://mude.citg.tudelft.nl/book/2025/programming/week_2_1.html), with additionally [programming assignment 2.1](https://mude.citg.tudelft.nl/workbook-2025/assignments/PA2.1/README.html). A recap on local packages can be found in the [MUDE book too](https://mude.citg.tudelft.nl/book/2025/programming/week_2_5.html), with additionally [programming assignment 2.5](https://mude.citg.tudelft.nl/workbook-2025/assignments/PA2.5/README.html).
 
 +++
 
@@ -44,12 +48,12 @@ Our matrix method implementation is now completely stored in a local package, co
 :replace_default: "False"
 ```
 
-```{custom_download_link} https://github.com/CIEM5000-2025/practice-assignments
+```{custom_download_link} https://github.com/CIEM5000-2026/practice-assignments
 :text: "All files practice assignments"
 :replace_default: "False"
 ```
 
-```{custom_download_link} https://github.com/CIEM5000-2025/practice-assignments/tree/solution_workshop_1
+```{custom_download_link} https://github.com/CIEM5000-2026/practice-assignments/tree/solution_workshop_1
 :text: "All files practice assignments solutions workshop 1"
 :replace_default: "False"
 ```
@@ -83,11 +87,11 @@ import matrixmethod as mm
 ```
 
 ## 1. The Node class
-This class is stored in `./matrixmethod/node.py`
+This class is stored in [`./matrixmethod/node.py`](../matrixmethod/node.md)
 
 The purpose of this class is to store node information and keep track of the total number of DOFs of the problem. Note the automatic bookkeeping we introduce in `__init__`. This simple but efficient way of keeping track of which DOFs belong to which nodes will make life much easier when we need to assemble matrices from multiple elements. The Node class doesn't need any modification.
 
-```{exercise-start} 1.1
+```{exercise-start} Workshop 1 - 1.1
 :label: exercise1.1
 :nonumber: true
 :class: exercise
@@ -151,7 +155,7 @@ print(node2)
 +++
 
 ## 2. The Element class
-This class is stored in `./matrixmethod/elements.py`
+This class is stored in [`./matrixmethod/elements.py`](../matrixmethod/elements.md)
 
 This class keeps track of each element in the model, including:
 - Cross-section properties
@@ -168,7 +172,7 @@ However, the implementation is incomplete:
 - We keep the functions which add a distributed load and compute the moments / displacements untouched for this week. Next week we'll implement those as well.
 
 
-```{exercise} 2.1
+```{exercise} Workshop 1 - 2.1
 :label: exercise2.1
 :nonumber: true
 
@@ -176,8 +180,8 @@ Add the missing pieces to the code in `./matrixmethod/elements.py`, before you p
 ```
 
 (exercise2_1_text_name)=
-````{solution} exercise2.1
-:class: dropdown
+````{admonition} Solution
+:class: solution
 
 The stiffness matrix is specified in the global coordinate system.
 
@@ -199,7 +203,7 @@ Whenever you make changes to your code in the `./matrixmethod/` folder, you need
 Note that in this online book, you cannot make changes to multiple files simultaneously. These instructions are only applicable when you're working on this assignment locally; please fork and clone the assignment to work on it locally from [GitHub](https://github.com/CIEM5000-2025/practice-assignments).
 ::::::
 
-```{exercise-start} 2.2
+```{exercise-start} Workshop 1 - 2.2
 :label: exercise2.2
 :nonumber: true
 
@@ -209,8 +213,6 @@ Do the matrices match with what you'd expect?
 ```
 
 ```{code-cell} ipython3
-:tags: [thebe-init]
-
 mm.Node.clear()
 mm.Element.clear()
 ```
@@ -266,7 +268,7 @@ print(elem.stiffness())
 ```{solution-end}
 ```
 
-```{exercise-start} 2.3
+```{exercise-start} Workshop 1 - 2.3
 :label: exercise2.3
 :nonumber: true
 
@@ -293,11 +295,11 @@ mm.Node.clear()
 mm.Element.clear()
 
 node1 = mm.Node(0,0)
-node2 = mm.Node(0,1)
+node2 = mm.Node(0,2)
 elem = mm.Element ( node1, node2 )
 
 section = {}
-section['EI'] = 1
+section['EI'] = 4
 
 elem.set_section (section)
 
@@ -313,7 +315,7 @@ print(elem.stiffness())
 ```{solution-end}
 ```
 
-```{exercise-start} 2.4
+```{exercise-start} Workshop 1 - 2.4
 :label: exercise2.4
 :nonumber: true
 
@@ -354,7 +356,7 @@ print(elem.T)
 ```{solution-end}
 ```
 
-```{exercise-start} 2.5
+```{exercise-start} Workshop 1 - 2.5
 :label: exercise2.5
 :nonumber: true
 
@@ -395,17 +397,17 @@ print(elem.T)
 ```{solution-end}
 ```
 
-```{exercise-start} 2.6
+```{exercise-start} Workshop 1 - 2.6
 :label: exercise2.6
 :nonumber: true
 
-We're going to apply the transformation matrix to the vector $[0,0,0,\sqrt{3},1,0]$ defined in global coordinates. What would be vector in the local coordinate system of the previous element?
+For the previous element, a global displacement vector $\mathbf{u}^{(e)} = \begin{bmatrix} 0 \\0 \\ 0 \\ \sqrt{3} \\ 1 \\ 0 \end{bmatrix}$ is given. What would be the local displacement vector $\bar{\mathbf{u}}^{(e)}$?
 
 Check your answer using pen and paper. Tip: make a drawing instead of doing all the algebra.
 ```
 
 ```{code-cell} ipython3
-print(np.matmul(elem.T,np.array([0,0,0,np.sqrt(3),1,0])))
+#YOUR CODE HERE
 ```
 
 ```{exercise-end}
@@ -429,7 +431,7 @@ print(np.matmul(elem.T,np.array([0,0,0,np.sqrt(3),1,0])))
 ```
 
 ## 3. The Constrainer class
-This class is stored in `./matrixmethod/constrainer.py`
+This class is stored in [`./matrixmethod/constrainer.py`](../matrixmethod/constrainer.md)
 
 This small class keeps track of which DOFs have prescribed displacements and takes care of applying these constraints to the global $\mathbf{K}$ and $\mathbf{f}$. For now we keep it simple and assume all constraints fix the DOF values to zero. Next week we will deal with non-zero prescribed values. 
 
@@ -439,20 +441,20 @@ However, the implementation is incomplete:
 
 +++
 
-```{exercise} 3.1
+```{exercise} Workshop 1 - 3.1
 :label: exercise3.1
 :nonumber: true
 
 Add the missing pieces to the code, before you perform the check below
 ```
 
-````{solution} exercise3.1
-:class: dropdown
+````{admonition} Solution
+:class: solution
 
 For the code implementations see `./matrixmethod/constrainer.py`: [`constrain`](exercise3_1_py)
 ````
 
-```{exercise-start} 3.2
+```{exercise-start} Workshop 1 - 3.2
 :label: exercise3.2
 :nonumber: true
 
@@ -530,7 +532,7 @@ mm.Node.clear()
 mm.Element.clear()
 ```
 
-```{exercise-start} 4.1
+```{exercise-start} Workshop 1 - 4.1
 :nonumber: true
 :label: exercise4.1
 
@@ -560,7 +562,7 @@ node2 = mm.Node (L,0)
 ```{solution-end}
 ```
 
-```{exercise-start} 4.2
+```{exercise-start} Workshop 1 - 4.2
 :nonumber: true
 :label: exercise4.2
 
@@ -594,7 +596,7 @@ print(elem)
 ```{solution-end}
 ```
 
-```{exercise-start} 4.3
+```{exercise-start} Workshop 1 - 4.3
 :nonumber: true
 :label: exercise4.3
 
@@ -631,7 +633,7 @@ print(con)
 ```{solution-end}
 ```
 
-```{exercise-start} 4.4
+```{exercise-start} Workshop 1 - 4.4
 :nonumber: true
 :label: exercise4.4
 
@@ -661,7 +663,7 @@ global_f[3:6] = node2.p
 ```{solution-end}
 ```
 
-```{exercise-start} 4.5
+```{exercise-start} Workshop 1 - 4.5
 :nonumber: true
 :label: exercise4.5
 
@@ -690,7 +692,7 @@ print(u)
 ```{solution-end}
 ```
 
-```{exercise-start} 4.6
+```{exercise-start} Workshop 1 - 4.6
 :nonumber: true
 :label: exercise4.6
 
@@ -740,7 +742,7 @@ mm.Node.clear()
 mm.Element.clear()
 ```
 
-```{exercise-start} 5.1
+```{exercise-start} Workshop 1 - 5.1
 :label: exercise5.1
 :nonumber: true
 
@@ -769,7 +771,7 @@ node2 = mm.Node (L,0)
 ```{solution-end}
 ```
 
-```{exercise-start} 5.2
+```{exercise-start} Workshop 1 - 5.2
 :label: exercise5.2
 :nonumber: true
 
@@ -803,7 +805,7 @@ print(elem)
 ```{solution-end}
 ```
 
-```{exercise-start} 5.3
+```{exercise-start} Workshop 1 - 5.3
 :label: exercise5.3
 :nonumber: true
 
@@ -835,7 +837,7 @@ print(con)
 ```{solution-end}
 ```
 
-```{exercise-start} 5.4
+```{exercise-start} Workshop 1 - 5.4
 :label: exercise5.4
 :nonumber: true
 
@@ -866,7 +868,7 @@ global_f[3:6] = node2.p
 ```{solution-end}
 ```
 
-```{exercise-start} 5.5
+```{exercise-start} Workshop 1 - 5.5
 :label: exercise5.5
 :nonumber: true
 
@@ -895,7 +897,7 @@ print(u)
 ```{solution-end}
 ```
 
-```{exercise-start} 5.6
+```{exercise-start} Workshop 1 - 5.6
 :label: exercise5.6
 :nonumber: true
 

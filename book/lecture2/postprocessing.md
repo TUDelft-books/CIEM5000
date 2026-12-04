@@ -4,12 +4,17 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.16.2
+    jupytext_version: 1.17.2
 kernelspec:
   display_name: base
   language: python
   name: python3
 ---
+
+```{custom_download_link} postprocessing.md
+:text: ".md:myst"
+:replace_default: "False"
+```
 
 # Postprocessing for continuum fields
 
@@ -122,7 +127,7 @@ u_free = np.matmul ( np.linalg.inv(Kff), Ff )
 ```
 
 ```{code-cell} ipython3
-:tags: [thebe-init]
+:tags: [hide-input, thebe-init]
 
 for elem in elems:
     u_elem = con.full_disp(u_free)[elem.global_dofs()]
