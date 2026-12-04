@@ -18,12 +18,12 @@ Single extension element with distributed load $q$
 
 The same approach is used as in [](../lecture1/recap.ipynb). This results in:
 
-- $C_1 = \cB{\cfrac{q\ell}{2EA}}+\cfrac{u_2-u_1}{\ell}$
+- $C_1 = \cE{\cfrac{q\ell}{2EA}}+\cfrac{u_2-u_1}{\ell}$
 - $C_2 = u_1$
 
 The continuous distributions for the displacement and section force can be evaluated too:
-- $u(x) = \cB{\cfrac{q}{2EA}\left(\ell x - x^2\right)} + u_1\left(1-\cfrac{x}{\ell}\right) + u_2\cfrac{x}{\ell}$
-- $N(x) = \cB{\cfrac{q}{2}\left(\ell-2x \right)} -\cfrac{EA}{\ell}u_1+\cfrac{EA}{\ell}u_2$
+- $u(x) = \cE{\cfrac{q}{2EA}\left(\ell x - x^2\right)} + u_1\left(1-\cfrac{x}{\ell}\right) + u_2\cfrac{x}{\ell}$
+- $N(x) = \cE{\cfrac{q}{2}\left(\ell-2x \right)} -\cfrac{EA}{\ell}u_1+\cfrac{EA}{\ell}u_2$
 
 These are extended results in comparison to [before](../lecture1/single_element.md)
 
@@ -31,20 +31,21 @@ These are extended results in comparison to [before](../lecture1/single_element.
 As before, we can glue elements together by applying nodal equilibrium:
 
 This leads to:
-- $ F_1 = - N = \cfrac{EA}{\ell}u_1-\cfrac{EA}{\ell}u_2 \cB{ -\cfrac{q\ell}{2}}$
-- $ F_2 = N = -\cfrac{EA}{\ell}u_1+\cfrac{EA}{\ell} u_2 \cB{-\cfrac{q\ell}{2}}$
+- $ F_1 = - N = \cfrac{EA}{\ell}u_1-\cfrac{EA}{\ell}u_2 \cE{ -\cfrac{q\ell}{2}}$
+- $ F_2 = N = -\cfrac{EA}{\ell}u_1+\cfrac{EA}{\ell} u_2 \cE{-\cfrac{q\ell}{2}}$
 
 or in matrix notation:
 
-$$\cfrac{EA}{\ell}\begin{bmatrix} 1&-1\\-1&1 \end{bmatrix}\begin{bmatrix}u_1\\u_2\end{bmatrix} \cB{- \begin{bmatrix} \cfrac{q\ell}{2}\\ \cfrac{q\ell}{2}\end{bmatrix}}= \begin{bmatrix}F_1\\F_2\end{bmatrix}$$
+$$\cfrac{EA}{\ell}\begin{bmatrix} 1&-1\\-1&1 \end{bmatrix}\begin{bmatrix}u_1\\u_2\end{bmatrix} \cE{- \begin{bmatrix} \cfrac{q\ell}{2}\\ \cfrac{q\ell}{2}\end{bmatrix}}= \begin{bmatrix}F_1\\F_2\end{bmatrix}$$
 
 Effectively, we converted the continuous load to an equivalent nodal load.
 
 This influences the nodal equilibrium (in the global coordinate system) too:
 
-$$\begin{align*} -\sum_e\mathbf{f}^e + \mathbf{f}_\text{nodal}& = \mathbf{0}\\
--\sum_e\left(\mathbf{K}^e\mathbf{u}^e \cA{-\mathbf{f}_\mathrm{eq}^e}\right) + \mathbf{f}_\mathrm{nodal}& = \mathbf{0}\\
-\sum_e\mathbf{f}^e& = \mathbf{f}_\text{nodal} + \cA{\sum_e\mathbf{f}_\mathrm{eq}^e} \end{align*}$$
+$$\begin{align*} -\assembly_e \mathbf{f}^e {+ \mathbf{f}_\mathrm{nodal}} &= \mathbf{0} \\
+-\assembly_e\left(\mathbf{K}^e\mathbf{u}^e{\cE{-\mathbf{f}_\mathrm{eq}^e}}\right) + \mathbf{f}_\mathrm{nodal} &= \mathbf{0}\\
+\assembly_e\left(\mathbf{K}^e\right)\mathbf{u} &= \mathbf{f}_\mathrm{nodal} + {\cE{\assembly_e\mathbf{f}_\mathrm{eq}^e}}\\
+\mathbf{K}\mathbf{u}&=\mathbf{f}\end{align*}$$
 
 This means that we can calculate all the equivalent nodal loads separately and add them to the nodal loads. Please note that all these forces should be in the global coordinate system: $\cA{\mathbf{f}_\mathrm{eq}} = \mathbf{T}^\mathrm{T}\cB{\bar{\mathbf{f}}_\mathrm{eq}}$
 
