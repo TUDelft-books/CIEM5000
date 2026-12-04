@@ -1,0 +1,4 @@
+/* make sure overflow works horizontally */
+div.math {
+    overflow-x: auto !important;
+}
