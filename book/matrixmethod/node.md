@@ -14,35 +14,15 @@ kernelspec:
 ```{margin}
 
 ::::::{attention}
-This page shows a preview of the `matrixmethod` package. Please fork and clone the practice assignments to work on it locally from [GitHub](https://github.com/CIEM5000-2026/practice-assignments)
+These pages shows a preview of the `matrixmethod` package. Please work locally on the assignment based on [this repository](https://github.com/CIEM5000-TU-Delft/assignments_2027).
 ::::::
-
 ```
 
 # `node.py`
 
-```{custom_download_link} node.py
-:text: ".py"
+```{custom_download_link} https://github.com/CIEM5000-TU-Delft/assignments_2027
+:text: "Repository practice assignments"
 :replace_default: "False"
-```
-
-```{custom_download_link} https://github.com/CIEM5000-2026/practice-assignments
-:text: "All files practice assignments"
-:replace_default: "False"
-```
-
-```{custom_download_link} https://github.com/CIEM5000-2026/practice-assignments/tree/solution_workshop_1
-:text: "All files practice assignments with solutions workshop 1"
-:replace_default: "False"
-```
-
-```{custom_download_link} https://github.com/CIEM5000-2026/practice-assignments/tree/solution_workshop_2
-:text: "All files practice assignments with solutions workshop 2"
-:replace_default: "False"
-```
-
-```{custom_download_link} https://github.com/CIEM5000-2026/practice-assignments/tree/solution_additional_exercises
-:text: "All files practice assignments with solutions additional exercises"
 ```
 
 ```{code-cell} ipython3

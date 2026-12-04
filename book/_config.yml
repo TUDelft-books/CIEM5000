@@ -41,20 +41,11 @@ sphinx:
     html_static_path: ["figures"] # add folders that contain files that need to be included, such as the location of the logo(s)
     katex_prerender: true
     katex_inherit_font: true
-    katex_options: |
-      {
-        trust: true,
-        strict: false,
-        macros: {
-          "\\mrm": "\\mathrm",
-          "\\mymat": "\\left[ \\begin{matrix} #1 \\end{matrix} \\right]",
-          "\\cA": "\\htmlClass{cA}{#1}",
-          "\\cB": "\\htmlClass{cB}{#1}",
-          "\\cE": "\\htmlClass{cE}{#1}",
-          "\\cI": "\\htmlClass{cI}{#1}"
-        }
-        
-      }
+    katex_options:
+      macros:
+        "\\mrm": "\\mathrm"
+        "\\mymat": "\\left[ \\begin{matrix} #1 \\end{matrix} \\right]"
+        "\\assembly": "\\mathop{\\mathchoice{\\Large\\mathrm{A}}{\\mathrm{A}}{\\mathrm{A}}{\\mathrm{A}}}\\limits"
     git_last_updated_timezone: 'Europe/Amsterdam'    # Sets local timezone for last updated date, otherwise uses local time zone of build, configuration part of Sphinx-Last-Updated-by-Git (https://github.com/TeachBooks/sphinx-last-updated-by-git)
     tippy_enable_mathjax: false
     named_colors_custom_colors: {'cA':[1,113,136],'cB':[195,49,47],'cE':[0,163,144],'cI':[235,114,70]}
@@ -66,7 +57,7 @@ sphinx:
     - teachbooks_favourites
     - sphinx_tudelft_theme
     - sphinx_apa_references
-    - sphinxcontrib.katex
+    - teachbooks_katex
 
 bibtex_bibfiles: 
   - references.bib
