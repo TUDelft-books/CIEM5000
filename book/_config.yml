@@ -7,7 +7,7 @@ execute:
 only_build_toc_files: true
 
 html:
-  baseurl :  "https://oit.tudelft.nl/CIEM5000/2026/" #Replace this with your own URL
+  baseurl :  "https://oit.tudelft.nl/CIEM5000/2027/" #Replace this with your own URL
 
 sphinx:
   config:
@@ -21,14 +21,15 @@ sphinx:
         text: CIEM5000 - Matrix Method in statics
       repository_url: "https://github.com/TUDelft-books/CIEM5000"
       path_to_docs: "book"
-      repository_branch: "2026"
+      repository_branch: "2027"
       use_edit_page_button: true
       use_repository_button: true
       use_issues_button : true
+      use_notification_button: true
       launch_buttons:
         thebe: true
 # START REMOVE-FROM-RELEASE
-      announcement: "<p>This book is not the version shared with students. That one is available here <a href='https://oit.tudelft.nl/CIEM5000/2026/' style='color: cyan;'>oit.tudelft.nl/CIEM5000/2026/</a></p>"
+      announcement: "<p>This book is not the version shared with students. That one is available here <a href='https://oit.tudelft.nl/CIEM5000/2027/' style='color: cyan;'>oit.tudelft.nl/CIEM5000/2026/</a></p>"
     keep_warnings: true
 # END REMOVE-FROM-RELEASE
     html_show_copyright: false
@@ -49,6 +50,7 @@ sphinx:
     - teachbooks_favourites
     - sphinx_tudelft_theme
     - sphinx_apa_references
+    - sphinx_sticky_margin
 
 bibtex_bibfiles: 
   - references.bib
