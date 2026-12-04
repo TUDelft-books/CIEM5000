@@ -45,7 +45,7 @@ sphinx:
       macros:
         "\\mrm": "\\mathrm"
         "\\mymat": "\\left[ \\begin{matrix} #1 \\end{matrix} \\right]"
-        "\\assembly": "\\mathop{\\mathchoice{\\Large\\mathrm{A}}{\\mathrm{A}}{\\mathrm{A}}{\\mathrm{A}}}\\limits"
+        "\\assembly": "\\mathop{\\mathchoice{\\Large\\mathrm{A}}{\\Large\\mathrm{A}}{\\mathrm{A}}{\\mathrm{A}}}\\limits"
     git_last_updated_timezone: 'Europe/Amsterdam'    # Sets local timezone for last updated date, otherwise uses local time zone of build, configuration part of Sphinx-Last-Updated-by-Git (https://github.com/TeachBooks/sphinx-last-updated-by-git)
     tippy_enable_mathjax: false
     named_colors_custom_colors: {'cA':[1,113,136],'cB':[195,49,47],'cE':[0,163,144],'cI':[235,114,70]}
