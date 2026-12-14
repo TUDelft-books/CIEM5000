@@ -145,9 +145,11 @@ And the following displacements:
 :label: exercise_ws_2_2
 :nonumber: true
 
-You've now implemented the matrix method yourself! However, there are many implementation our there. Therefore, let's implement another package which you'll use during the next weeks when using the matrix method for dynamics: PyDSMSM.
+You've now implemented the matrix method yourself! However, there are many implementations out there. Therefore, let's try another package which you'll use during the next weeks when using the matrix method for dynamics: [PyDynSM](https://github.com/rensTUD/PyDynSM).
 
-The library is provided here: **to be provided**
+Install it with `pip install pydynsm` if it is not already available in your Python environment. The solution follows the same steps as the matrix-method solution above, using the notation of the [PyDynSM example](https://github.com/rensTUD/PyDynSM/blob/master/examples/Examples_functionality.py).
+
+PyDynSM is a frequency-domain solver and requires an angular frequency `omega_f`. The small nonzero frequency below approximates the static response; it is not an exact static analysis. The exercise does not specify density or section modulus, so the `rho` and `Wb` values below are placeholders; use physical values for a dynamic or stress analysis.
 
 ```
 
@@ -162,11 +164,9 @@ The library is provided here: **to be provided**
 ```{code-cell} ipython3
 :tags: [thebe-remove-input-init]
 
-import matplotlib as plt
+!pip install pydynsm
+import matplotlib.pyplot as plt
 import numpy as np
-sys.path.insert(1, '/pydynsm')
-import numpy.linalg as LA
-import scipy.optimize as opt
 import pydynsm as PDM
 %config InlineBackend.figure_formats = ['svg']
 ```
@@ -175,42 +175,52 @@ import pydynsm as PDM
 :tags: [disable-execution-cell]
 
 import numpy as np
-import matplotlib as plt
+import matplotlib.pyplot as plt
 import pydynsm as PDM
-import numpy.linalg as LA
-import scipy.optimize as opt
 %config InlineBackend.figure_formats = ['svg']
 ```
 
 ```{code-cell} ipython3
 :tags: [thebe-init]
 
-# Initialize the Assembler
-
-Assembler = PDM.Assembler  #Import the Assembler class from the PDM module
-
-s1 = Assembler('1D EB',analysis_type='new')
+Assembler = PDM.Assembler
+s1 = Assembler('1D EB')
 ```
 
 ```{code-cell} ipython3
 :tags: [thebe-init]
 
-E = 1000
-I = 1.5
-A = 1
+EI = 1500
+EA = 1000
 q = 9
 L = 5
 phibar = 0.15
+
+E = 1000
+A = EA / E
+Ib = EI / E
+rho = 1.0
+Wb = 1.0
+omega_f = 0.01
 ```
 
 ```{code-cell} ipython3
 :tags: [thebe-init]
 
-node1 = s1.CreateNode(0,0)
-node2 = s1.CreateNode(L,L)
-node3 = s1.CreateNode(2*L,0)
-elem1 = s1.CreateElement([node1,node2])
-elem2 = s1.CreateElement([node2,node3])
+nodes = [
+    s1.CreateNode(0, 0),
+    s1.CreateNode(L, -L),
+    s1.CreateNode(2*L, 0),
+]
+
+elems = [
+    s1.CreateElement([nodes[0], nodes[1]]),
+    s1.CreateElement([nodes[1], nodes[2]]),
+]
+
+for elem in elems:
+    elem.SetSection('Rod', {'E': E, 'A': A, 'rho': rho})
+    elem.SetSection('EulerBernoulli Beam', {'E': E, 'A': A, 'rho': rho, 'Ib': Ib, 'Wb': Wb})
 ```
 
 ```{code-cell} ipython3
@@ -222,26 +232,16 @@ s1.PlotStructure(plot_elements=True)
 ```{code-cell} ipython3
 :tags: [thebe-init]
 
-node1.fix_node('x','z')
-node1.apply_dof_change_to_elements('phi_y',phibar)
-node3.fix_node('x','z')
+nodes[0].fix_node('x', 'z')
+nodes[2].fix_node('x', 'z')
+nodes[2].prescribe_node(phi_y=phibar)
 ```
 
 ```{code-cell} ipython3
 :tags: [thebe-init]
 
-# Can this be defined without the dynamic properties?
-elem1.SetSection('EulerBernoulli Beam', {'E': E, 'A':A, 'Ib':I})
-elem2.SetSection('EulerBernoulli Beam', {'E': E, 'A':A, 'Ib':I})
-```
-
-```{code-cell} ipython3
-:tags: [thebe-init]
-
-# How to add a distributed load to an element in the local coordinate system?
-q_r = lambda ?
-q_b = lambda ?
-elem.AddDistributedLoad(x=q_r, z=q_b)
+elems[0].AddDistributedLoad(z=q)
+elems[1].AddDistributedLoad(z=2*q)
 ```
 
 ```{code-cell} ipython3
@@ -253,41 +253,69 @@ s1.run_connectivity()
 ```{code-cell} ipython3
 :tags: [thebe-init]
 
-# could the package be defined to a static case when omega is not provided?
-K_global = s1.GlobalStiffness()
-F_global = s1.GlobalForce()
+K_global = s1.GlobalStiffness(omega_f)
+F_global = s1.GlobalForce(omega_f)
 ```
 
 ```{code-cell} ipython3
 :tags: [thebe-init]
 
-Kc_global = s1.GlobalConstrainedStiffness()
-Fc_global = s1.GlobalConstrainedForce()
+Kc_global = s1.GlobalConstrainedStiffness(omega_f)
+Fc_global = s1.GlobalConstrainedForce(omega_f)
 ```
 
 ```{code-cell} ipython3
 :tags: [thebe-init]
 
 u_free = s1.SolveUfree(Kc_global, Fc_global)
+print('Free displacements:', u_free)
+```
+
+```{code-cell} ipython3
+:tags: [thebe-init]
+
+f_supp = s1.SupportReactions(K_global, u_free, F_global)
+print('Support reactions:', f_supp)
 ```
 
 ```{code-cell} ipython3
 :tags: [thebe-init]
 
 u_elem = s1.FullDisplacement(u_free)
-print(f'u_elem = \n{u_elem}\n')
+local_displacements = s1.ElementDisplacements(u_elem, omega_f, num_points=51, local_axes=True)
+
+for elem in elems:
+    x = np.linspace(0, elem.L, 51)
+    u, w = local_displacements[elem.id][:2].real
+    plt.plot(x + u, w, label=f'Element {elem.id}')
+    plt.plot([0, elem.L], [0, 0], color='grey', alpha=0.3)
+plt.xlabel('Local x')
+plt.ylabel('Local z')
+plt.title('Displaced elements (local coordinates)')
+plt.gca().invert_yaxis()
+plt.legend()
+plt.show()
 ```
 
 ```{code-cell} ipython3
 :tags: [thebe-init]
 
-disp = s1.ElementDisplacements(u_elem)
+displacements = s1.ElementDisplacements(u_elem, omega_f, num_points=51)
+s1.PlotElementDisplacements(displacements, scale=1.0)
 ```
 
 ```{code-cell} ipython3
 :tags: [thebe-init]
 
-s1.PlotElementDisplacements(disp,scale=1.0)
+forces = s1.ElementForces(u_elem, omega_f, num_points=51)
+for elem in elems:
+    s1.StructurePlotter.plot_element_moment(elem, forces)
+```
+
+```{code-cell} ipython3
+:tags: [thebe-init]
+
+s1.PlotMoments(forces, scale=0.05)
 ```
 
 ```{solution-end}
