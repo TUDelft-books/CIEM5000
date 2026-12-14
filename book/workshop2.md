@@ -1,11 +1,7 @@
 ```{margin}
 
-::::::{versionadded} v2026.2.0 After workshop 2
-Solutions workshop 2 in downloads 
-::::::
-
 ::::::{attention}
-This pages shows a preview of the assignment including its solution. Please fork and clone the assignment to work on it locally from [GitHub](https://github.com/CIEM5000-2026/practice-assignments)
+These pages shows a preview of the assignment. Please work locally on the assignment based on [this repository](https://github.com/CIEM5000-TU-Delft/assignments_2027).
 ::::::
 
 ```
@@ -14,12 +10,7 @@ This pages shows a preview of the assignment including its solution. Please fork
 
 During today's workshop you'll extend your implementation of the matrix method.
 
-```{custom_download_link} https://github.com/CIEM5000-2025/practice-assignments
-:text: "All files practice assignments"
-:replace_default: "False"
-```
-
-```{custom_download_link} https://github.com/CIEM5000-2026/practice-assignments/tree/solution_workshop_2
-:text: "All files practice assignments with solutions workshop 2"
+```{custom_download_link} https://github.com/CIEM5000-TU-Delft/assignments_2027
+:text: "Repository practice assignments"
 :replace_default: "False"
 ```

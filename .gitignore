@@ -138,3 +138,15 @@ pyproject.toml
 
 # MS Visio
 **.~vsdx
+
+# Jupyter Book
+_build/
+_built/
+.teachbooks/
+book/conf.py
+
+# poetry files
+pyproject.toml
+
+_git/
+_toc_with_local_paths.yml

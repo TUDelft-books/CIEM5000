@@ -34,8 +34,10 @@ The relations between the components can be found using geometry:
 Leading to:
 
 $$
-\cB{v_{\bar{x}}} = \cA{v_x} \cos\alpha - \cA{v_z} \sin \alpha \\
-\cB{v_{\bar{z}}} = \cA{v_x} \sin\alpha + \cA{v_z} \cos \alpha
+\begin{align*}
+\cB{v_{\bar{x}}} &= \cA{v_x} \cos\alpha - \cA{v_z} \sin \alpha \\
+\cB{v_{\bar{z}}} &= \cA{v_x} \sin\alpha + \cA{v_z} \cos \alpha
+\end{align*}
 $$
 
 This can be rewwritten in matrix form as:
@@ -50,7 +52,7 @@ $$ \cB{
       \underbrace
       {
 	\begin{bmatrix}
-	  \cos\alpha & -\sin\alpha \\ \sin\alpha & \cos\alpha\\
+	  \cos\alpha & -\sin\alpha \\ \sin\alpha & \cos\alpha
 	\end{bmatrix}
       }
       _\mathbf{R}
@@ -74,7 +76,7 @@ $$
       \underbrace
       {
 	\begin{bmatrix}
-	  \cos\alpha & \sin\alpha \\ -\sin\alpha & \cos\alpha\\
+	  \cos\alpha & \sin\alpha \\ -\sin\alpha & \cos\alpha
 	\end{bmatrix}
       }
       _{\mathbf{R}^\mrm{T}}
@@ -94,7 +96,7 @@ $$
       \cB{
 	\begin{bmatrix}
 	  \bar{u}_1\\\bar{w}_1\\\bar{\varphi}_1\\
-	  \bar{u}_2\\\bar{w}_2\\\bar{\varphi}_2\\
+	  \bar{u}_2\\\bar{w}_2\\\bar{\varphi}_2
 	\end{bmatrix}
       }
       =
@@ -106,13 +108,13 @@ $$
 	  0 & 0 & 1 & 0 & 0 & 0\\
 	  0 & 0 & 0 & \cos\alpha & -\sin\alpha & 0\\
 	  0 & 0 & 0 & \sin\alpha &  \cos\alpha & 0\\
-	  0 & 0 & 0 & 0 & 0 & 1\\
+	  0 & 0 & 0 & 0 & 0 & 1
 	\end{bmatrix}
       }_\mathbf{T}
       \cA{
 	\begin{bmatrix}
 	  {u}_1\\{w}_1\\{\varphi}_1\\
-	  {u}_2\\{w}_2\\{\varphi}_2\\
+	  {u}_2\\{w}_2\\{\varphi}_2
 	\end{bmatrix}
       }
 $$
@@ -129,12 +131,12 @@ Resulting in:
 Using the known transformation for the first-order tensors $\mathbf{u}$ and $\mathbf{f}$ the transformation matrix for the second-order tensor $\mathbf{K}$ can be derived:
 
 $$
-\begin{align}
+\begin{align*}
 \cB{\bar {\mathbf{K}}} {\cB{\bar{\mathbf{u}}}}& = {\cB{\bar{\mathbf{f}}}} \\
 \cB{\bar{\mathbf{K}}} \mathbf{T}{\cA{\mathbf{u}}}& = \mathbf{T}{\cA{\mathbf{f}}} \\
 \mathbf{T}^\mrm{T}\cB{\bar{\mathbf{K}}} \mathbf{T}{\cA{\mathbf{u}}}& = \mathbf{T}^\mrm{T}\mathbf{T}{\cA{\mathbf{f}}} \\
-\cA{\mathbf{K}}{\cA{\mathbf{u}}}& = {\cA{\mathbf{f}}} 
-\end{align}
+\cA{\mathbf{K}}{\cA{\mathbf{u}}}& = {\cA{\mathbf{f}}}
+\end{align*}
 $$
 
 So $\cA{\mathbf{K}} = \mathbf{T}^\mrm{T} \cB{\bar {\mathbf{K}}} \mathbf{T}$
