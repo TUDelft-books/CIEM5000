@@ -26,4 +26,4 @@ This book is [CC BY 4.0 licensed](https://creativecommons.org/licenses/by/4.0/) 
 
 (external_resources)=
 ## External resources
- Page [](./lecture2/fem.ipynb) includes code from {cite:t}`MUDE`. Original content is licensed under CC BY. 
+ Page [](./lecture2/fem.md) includes code from {cite:t}`MUDE`. Original content is licensed under CC BY.

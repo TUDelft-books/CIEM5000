@@ -17,7 +17,7 @@ Let's consider the most simple extension element:
 Single extension element
 ```
 
-The same approach is used as in [](./recap.ipynb). However, the boundary conditions now are defined in terms of unknown nodal displacements:
+The same approach is used as in [](./recap.md). However, the boundary conditions now are defined in terms of unknown nodal displacements:
 
 - $u(0) = u_1$
 - $u(\ell)=u_2$

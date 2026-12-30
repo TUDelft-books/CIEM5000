@@ -11,11 +11,6 @@ kernelspec:
   name: python3
 ---
 
-```{custom_download_link} fem.md
-:text: ".md:myst"
-:replace_default: "False"
-```
-
 # Finite element method vs. Matrix Method
 
 You've seen the finite element method before, which could be used to solve similar problems. But what are the differences?
@@ -70,14 +65,14 @@ Statically indeterminate extension bar
 We'll apply the finite element method by using the matrix implementation from [MUDE](https://mude.citg.tudelft.nl/book/2025/fem/matrix.html) {cite:p}`MUDE`. We use linear shape functions: $ N_a(x) = \cfrac{x_b-x}{x_b-x_a}=\cfrac{x_b-x}{\Delta x}$ and $N_b(x)=\cfrac{x-x_a}{x_b-x_a}=\cfrac{x-x_a}{\Delta x}$. For this specific example, this matches the linear normal force distribution, leading to similar results:
 
 ```{code-cell} ipython3
-:tags: [hide-cell, thebe-init]
+:tags: [hide-cell]
 
 import numpy as np
 import matplotlib.pyplot as plt
 ```
 
 ```{code-cell} ipython3
-:tags: [hide-cell, thebe-init]
+:tags: [hide-cell]
 
 # Returns the evaluated N matrix
 # - The local coordinate of evaluation "x_local"
@@ -167,7 +162,7 @@ def assemble_global_f(rod_length, n_el, q):
 ```
 
 ```{code-cell} ipython3
-:tags: [hide-input, thebe-init]
+:tags: [hide-input]
 
 def simulate(n_element):
     length = 3              # Length
@@ -197,8 +192,6 @@ def simulate(n_element):
 ```
 
 ```{code-cell} ipython3
-:tags: [thebe-init]
-
 x, u = simulate(2)
 print(u[1])
 ```
@@ -208,35 +201,16 @@ print(u[1])
 Applying the matrix method (including implementations you'll implement during [](../workshop2.md)) yields the same result:
 
 ```{code-cell} ipython3
-:tags: [thebe-remove-input-init]
+:tags: [hide-cell,disable-execution-cell]
 
-import matplotlib as plt
 import numpy as np
-sys.path.insert(1, '/matrixmethod_solution')
+import matplotlib as plt
 import matrixmethod_solution as mm
 %config InlineBackend.figure_formats = ['svg']
 ```
 
 ```{code-cell} ipython3
-:tags: [remove-cell]
-
-import matplotlib as plt
-import numpy as np
-import matrixmethod_solution as mm
-%config InlineBackend.figure_formats = ['svg']
-```
-
-```{code-cell} ipython3
-:tags: [disable-execution-cell, hide-cell]
-
-import numpy as np
-import matplotlib as plt
-import matrixmethod as mm
-%config InlineBackend.figure_formats = ['svg']
-```
-
-```{code-cell} ipython3
-:tags: [hide-input, thebe-init]
+:tags: [hide-input,disable-execution-cell]
 
 mm.Node.clear()
 mm.Element.clear()
@@ -278,8 +252,7 @@ u_free = np.matmul ( np.linalg.inv(Kff), Ff )
 ```
 
 ```{code-cell} ipython3
-:tags: [thebe-init]
-
+:tags: [disable-execution-cell]
 print(u_free[0])
 ```
 

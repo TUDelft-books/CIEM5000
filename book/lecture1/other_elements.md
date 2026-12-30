@@ -15,11 +15,6 @@ kernelspec:
 
 # Local stiffness matrix Euler-Bernoulli element
 
-```{custom_download_link} other_elements.md
-:text: ".md:myst"
-:replace_default: "False"
-```
-
 In [](./single_element.md) and [](./matrix.md) you've seen how to derive the local stiffness matrix for a simple extension element. But can you do the same for other elements?
 
 
@@ -67,13 +62,6 @@ $$
 
 ## Derivation using SymPy
 We can make use of software like SymPy, as we did before in [](sympy-ode) to do the calculations in this derivation:
-
-```{code-cell} ipython3
-:tags: [thebe-remove-input-init]
-
-import sympy as sym
-sym.init_printing()
-```
 
 ```{code-cell} ipython3
 import sympy as sym

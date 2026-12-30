@@ -31,11 +31,11 @@ With subscript $_f$ for the free degrees of freedom and the subscript $_c$ for t
 The unknown free displacements can now be solved for:
 
 $$
-\begin{align}
+\begin{align*}
 \mathbf{K}_\mrm{ff}\mathbf{u}_\mrm{f} + \mathbf{K}_\mrm{fc}\mathbf{u}_\mrm{c}& = \mathbf{f}_\mrm{f}
 \\
 \mathbf{u}_\mrm{f}& = \mathbf{K}_\mrm{ff}^{-1}\left(\mathbf{f}_\mrm{f} - \mathbf{K}_\mrm{fc}\mathbf{u}_\mrm{c}\right)
-\end{align}
+\end{align*}
 $$
 
 Furthermore, this allows us to solve for the support reactions, which are, among the other terms from nodal and equivalent loads, part of $\mathbf{f}_\mrm{c}$:
@@ -141,20 +141,23 @@ Partitioning the stiffness matrix leads to:
 $$
 \left[
 \begin{array}{c|cc}
-\cA{\cfrac{EA_1}{\ell_1}} + \cB{\cfrac{EA_2}{\ell_2}} &  \cA{-\cfrac{EA_1}{\ell_1}}  & \cB{-\cfrac{EA_2}{\ell_2}}\\
+\cA{\cfrac{EA_1}{\ell_1}} + \cB{\cfrac{EA_2}{\ell_2}} &  \cA{-\cfrac{EA_1}{\ell_1}}  & \cB{-\cfrac{EA_2}{\ell_2}} \rule[-10pt]{0pt}{30pt} \\ 
 \hline
-\cA{-\cfrac{EA_1}{\ell_1}} & \cA{\cfrac{EA_1}{\ell_1}} & 0\\
+\rule[-10pt]{0pt}{30pt} \cA{-\cfrac{EA_1}{\ell_1}} & \cA{\cfrac{EA_1}{\ell_1}} & 0\\
 \cB{-\cfrac{EA_2}{\ell_2}} & 0 & \cB{\cfrac{EA_2}{\ell_2}}\\
 \end{array}
 \right]
 \begin{bmatrix}
-u_2\\[12pt] \hline  0 \\[12pt] \bar u
+u_2 \vphantom{\dfrac{EA_1}{\ell_1}} \rule[-10pt]{0pt}{30pt} \\
+\hline \rule[-10pt]{0pt}{30pt} 0 \vphantom{\dfrac{EA_1}{\ell_1}} \\
+\bar u \vphantom{\dfrac{EA_1}{\ell_1}}
 \end{bmatrix}
 =
 \begin{bmatrix}
- \cA{\cfrac{q\ell_1}{2}} \cB{+ \cfrac{q\ell_2}{2}} \\ \hline  
+ \cA{\cfrac{q\ell_1}{2}} \cB{+ \cfrac{q\ell_2}{2}} \vphantom{\dfrac{EA_1}{\ell_1}} \rule[-10pt]{0pt}{30pt}\\
+ \hline   \vphantom{\dfrac{EA_1}{\ell_1}} \rule[-10pt]{0pt}{30pt}
  H_1 \cA{ + \cfrac{q\ell_1}{2}}\\
- H_3 \cB{ + \cfrac{q\ell_2}{2}}
+ H_3 \cB{ + \cfrac{q\ell_2}{2}} \vphantom{\dfrac{EA_1}{\ell_1}}
 \end{bmatrix}
 $$
 
