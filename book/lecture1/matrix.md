@@ -35,11 +35,19 @@ These equation can be represented in a matrix formulation:
 
 $$\begin{bmatrix}\cA{\cfrac{EA_1}{\ell_1}}&\cA{-\cfrac{EA_1}{\ell_1}}&0\\\cA{-\cfrac{EA_1}{\ell_1}}&\cA{\cfrac{EA_1}{\ell_1}}+\cB{\cfrac{EA_2}{\ell_2}}&\cB{-\cfrac{EA_2}{\ell_2}}\\0&\cB{-\cfrac{EA_2}{\ell_2}}&\cB{\cfrac{EA_2}{\ell_2}}\end{bmatrix}\begin{bmatrix}u_1\\[12pt]u_2\\[12pt]u_3\end{bmatrix}=\begin{bmatrix}H\\[12pt]0\\[12pt]F\end{bmatrix} $$
 
-This can represented as follows too:
+In vector formulation this leads to:
+
+$$\begin{align*} -\assembly_e \mathbf{f}^e {+ \mathbf{f}_\mathrm{nodal}} &= \mathbf{0} \\
+-\assembly_e\left(\mathbf{K}^e\mathbf{u}^e\right) + \mathbf{f}_\mathrm{nodal} &= \mathbf{0}\\
+\assembly_e\left(\mathbf{K}^e\mathbf{u}^e\right) &= \mathbf{f}_\mathrm{nodal}\\
+\assembly_e\left(\mathbf{K}^e\right)\mathbf{u} &= \mathbf{f}_\mathrm{nodal} \end{align*}$$
+
+As before, $\mathbf{u}$ and $\mathbf{f}$ don't need an assembly operator because these vectors can be defined directly from the forces and displacements acting on the nodes.
+
+This last equation is often rewritten as:
 
 $$\mathbf{K}\mathbf{u}=\mathbf{f}$$
 
-
-$\mathbf{K}$ is known as the global stiffness matrix, $\mathbf{u}$ the global displacement vector and $\mathbf{f}$ the glocal force vector.
+$\mathbf{K} \left( = \assembly_e\mathbf{K}^e \right)$ is known as the global stiffness matrix, $\mathbf{u}$ the global displacement vector and $\mathbf{f}$ the global force vector. Later we'll expand $\mathbf{f}$ so that it doesn't only include $\mathbf{f}_\mathrm{nodal}$.
 
 As you might see, the local matrices are visible as 'blocks' in the global matrix, while the displacement and force vector are very clean. It seems to be possible to define the global stiffness matrix directly without manually evaluating the force equilibrium at every node! You'll look at that in the next chapter!
