@@ -11,11 +11,6 @@ kernelspec:
   name: python3
 ---
 
-```{custom_download_link} postprocessing.md
-:text: ".md:myst"
-:replace_default: "False"
-```
-
 # Postprocessing for continuum fields
 
 Up until now, we've only looked at discrete results: nodal displacement and support reactions. However, these results can be used to obtain the continuum field.
@@ -26,7 +21,7 @@ You'll look into how to postprocess discrete results to obtain continuum results
 
 After solving for discrete nodal displacements, we can use the expressions derived in [](../lecture1/single_element.md) and [](./element_loads.md) to obtain continuous results. Remember than the nodal displacements are in the global coordinate system, which needs to be converted back into the local coordinate systems ($ \bar {\mathbf{u}}^e = \mathbf{T}\mathbf{u}^e$) to use the derived expressions.
 
-If you want to create a figure which combines the internal forces / displacements of multiple elements, you need the results in the global coordinate system again. In the provided package, this is implemented with a boolean operation `global_c` in the class `elements.py` function `plot_moment_diagram` and `plot_displaced`. For example, the frame treated in [Workshop 1 - Apply](../workshop1/Workshop_1_Apply.ipynb):
+If you want to create a figure which combines the internal forces / displacements of multiple elements, you need the results in the global coordinate system again. In the provided package, this is implemented with a boolean operation `global_c` in the class `elements.py` function `plot_moment_diagram` and `plot_displaced`. For example, the frame treated in [Workshop 1 - Apply](../workshop1/Workshop_1_Apply.md):
 
 ```{figure} https://raw.githubusercontent.com/ibcmrocha/public/main/vierendeel.png
 :align: center
@@ -36,35 +31,16 @@ If you want to create a figure which combines the internal forces / displacement
 gives the following displaced shape:
 
 ```{code-cell} ipython3
-:tags: [thebe-remove-input-init]
+:tags: [hide-input, disable-execution-page]
 
-import matplotlib as plt
 import numpy as np
-sys.path.insert(1, '/matrixmethod_solution')
+import matplotlib as plt
 import matrixmethod_solution as mm
 %config InlineBackend.figure_formats = ['svg']
 ```
 
 ```{code-cell} ipython3
-:tags: [remove-cell]
-
-import matplotlib as plt
-import numpy as np
-import matrixmethod_solution as mm
-%config InlineBackend.figure_formats = ['svg']
-```
-
-```{code-cell} ipython3
-:tags: [hide-input, disable-execution-cell]
-
-import numpy as np
-import matplotlib as plt
-import matrixmethod as mm
-%config InlineBackend.figure_formats = ['svg']
-```
-
-```{code-cell} ipython3
-:tags: [hide-input, thebe-init]
+:tags: [hide-input]
 
 mm.Node.clear()
 mm.Element.clear()
@@ -127,7 +103,7 @@ u_free = np.matmul ( np.linalg.inv(Kff), Ff )
 ```
 
 ```{code-cell} ipython3
-:tags: [hide-input, thebe-init]
+:tags: [hide-input]
 
 for elem in elems:
     u_elem = con.full_disp(u_free)[elem.global_dofs()]

@@ -25,11 +25,6 @@ In this notebook you will continue to implement the matrix method and check it w
 
 +++
 
-```{custom_download_link} ./Workshop_2_Implement.md
-:text: ".md:myst"
-:replace_default: "False"
-```
-
 ```{custom_download_link} https://github.com/CIEM5000-TU-Delft/assignments_2027
 :text: "Repository practice assignments"
 :replace_default: "False"
@@ -45,17 +40,7 @@ Check whether your implementation of last week was correct using the provided so
 ```
 
 ```{code-cell} ipython3
-:tags: [thebe-remove-input-init, disable-execution-page]
-
-import matplotlib as plt
-import numpy as np
-sys.path.insert(1, '/matrixmethod_solution')
-import matrixmethod_solution as mm
-%config InlineBackend.figure_formats = ['svg']
-```
-
-```{code-cell} ipython3
-:tags: [disable-execution-cell]
+:tags: [disable-execution-page, skip-execution]
 
 import numpy as np
 import matplotlib as plt
@@ -105,10 +90,14 @@ Choose appropriate values yourself.
 Use the code blocks below to set up this problem. After you've added the load, print the element using `print(YOUR ELEMENT)`. Do the shown values for the nodal loads correspond with what you'd expect?
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #YOUR CODE HERE
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 print(#YOUR ELEMENT HERE
 ```
 
@@ -124,6 +113,8 @@ print(#YOUR ELEMENT HERE
 Now solve the nodal displacements. Once you are done, compare the rotation at the right end of the beam. Does it match a solution you already know?
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #YOUR CODE HERE
 ```
 
@@ -139,6 +130,8 @@ Now solve the nodal displacements. Once you are done, compare the rotation at th
 Calculate the bending moment at midspan and plot the moment distribution using `plot_moment_diagram`. Do the values and shape match with what you'd expect?
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 u_elem = con.full_disp(#YOUR CODE HERE)
 #YOUR CODE HERE
 ```
@@ -155,6 +148,8 @@ u_elem = con.full_disp(#YOUR CODE HERE)
 Calculate the deflection at midspan and plot the deflected structure using `plot_displaced`. Do the values and shape match with what you'd expect?
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #YOUR CODE HERE
 ```
 
@@ -199,6 +194,8 @@ Can you say on beforehand what will be the displacements? And what will be the s
 Use the code blocks below to set up and solve this problem and check the required quantities to make sure your implementation is correct.
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #YOUR CODE HERE
 ```
 
@@ -224,6 +221,8 @@ Choose appropriate values yourself.
 Use the code blocks below to set up and solve this problem and check the required quantities to make sure your implementation is correct.
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #YOUR CODE HERE
 ```
 

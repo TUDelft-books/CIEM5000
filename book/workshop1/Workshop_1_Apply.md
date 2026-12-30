@@ -29,11 +29,6 @@ Our matrix method implementation is now completely stored in a local package, co
 
 +++
 
-```{custom_download_link} ./Workshop_1_Apply.md
-:text: ".md:myst"
-:replace_default: "False"
-```
-
 ```{custom_download_link} https://github.com/CIEM5000-TU-Delft/assignments_2027
 :text: "Repository practice assignments"
 :replace_default: "False"
@@ -82,43 +77,30 @@ Investigate how the two models compare for different values of $EA$, ranging fro
 ```
 
 ```{code-cell} ipython3
-:tags: [thebe-remove-input-init]
+:tags: [disable-execution-page, skip-execution]
 
 import matplotlib as plt
 import numpy as np
-sys.path.insert(1, '/matrixmethod_solution')
-import matrixmethod_solution as mm
-%config InlineBackend.figure_formats = ['svg']
-```
-
-```{code-cell} ipython3
-:tags: [remove-cell]
-
-import matplotlib as plt
-import numpy as np
-import matrixmethod_solution as mm
-%config InlineBackend.figure_formats = ['svg']
-```
-
-```{code-cell} ipython3
-:tags: [disable-execution-cell]
-
-import numpy as np
-import matplotlib as plt
 import matrixmethod as mm
 %config InlineBackend.figure_formats = ['svg']
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 mm.Node.clear()
 mm.Element.clear()
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #YOUR CODE HERE
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 global_k #= np.zeros(YOUR CODE HERE
 global_f #= np.zeros(YOUR CODE HERE
 
@@ -133,6 +115,8 @@ for node in nodes:
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #YOUR CODE HERE
 ```
 

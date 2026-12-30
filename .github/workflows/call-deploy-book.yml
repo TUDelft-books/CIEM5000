@@ -11,6 +11,7 @@ on:
     paths:
     - book/**
     - requirements.txt
+    - pyproject.toml
     - .github/workflows/call-deploy-book.yml
   workflow_dispatch:
 

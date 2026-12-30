@@ -16,7 +16,7 @@ As [before](../lecture1/single_element.md), we can derive the force-displacement
 Single extension element with distributed load $q$
 ```
 
-The same approach is used as in [](../lecture1/recap.ipynb). This results in:
+The same approach is used as in [](../lecture1/recap.md). This results in:
 
 - $C_1 = \cE{\cfrac{q\ell}{2EA}}+\cfrac{u_2-u_1}{\ell}$
 - $C_2 = u_1$

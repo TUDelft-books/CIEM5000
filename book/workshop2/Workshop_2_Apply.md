@@ -29,11 +29,6 @@ Our matrix method implementation is now completely stored in a local package, co
 
 +++
 
-```{custom_download_link} ./Workshop_2_Apply.md
-:text: ".md:myst"
-:replace_default: "False"
-```
-
 ```{custom_download_link} https://github.com/CIEM5000-TU-Delft/assignments_2027
 :text: "Repository practice assignments"
 :replace_default: "False"
@@ -70,26 +65,7 @@ The final example for the workshops is the two-element frame above. Here you sho
 ```
 
 ```{code-cell} ipython3
-:tags: [thebe-remove-input-init]
-
-import matplotlib as plt
-import numpy as np
-sys.path.insert(1, '/matrixmethod_solution')
-import matrixmethod_solution as mm
-%config InlineBackend.figure_formats = ['svg']
-```
-
-```{code-cell} ipython3
-:tags: [remove-cell]
-
-import matplotlib as plt
-import numpy as np
-import matrixmethod_solution as mm
-%config InlineBackend.figure_formats = ['svg']
-```
-
-```{code-cell} ipython3
-:tags: [disable-execution-cell]
+:tags: [disable-execution-page, skip-execution]
 
 import numpy as np
 import matplotlib as plt
@@ -98,10 +74,14 @@ import matrixmethod as mm
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #YOUR CODE HERE
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 for elem in elems:
     u_elem = con.full_disp(#YOUR CODE HERE)[#YOUR CODE HERE.global_dofs()]
     elem.plot_displaced #YOUR CODE HERE

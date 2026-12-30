@@ -29,28 +29,13 @@ Our matrix method implementation is now completely stored in a local package, co
 
 +++
 
-```{custom_download_link} ./Workshop_1_Implement.md
-:text: ".md:myst"
-:replace_default: "False"
-```
-
 ```{custom_download_link} https://github.com/CIEM5000-TU-Delft/assignments_2027
 :text: "Repository practice assignments"
 :replace_default: "False"
 ```
 
 ```{code-cell} ipython3
-:tags: [thebe-remove-input-init, disable-execution-page]
-
-import matplotlib as plt
-import numpy as np
-sys.path.insert(1, '/matrixmethod_solution')
-import matrixmethod_solution as mm
-%config InlineBackend.figure_formats = ['svg']
-```
-
-```{code-cell} ipython3
-:tags: [disable-execution-cell]
+:tags: [disable-execution-page, skip-execution]
 
 import numpy as np
 import matplotlib as plt
@@ -72,6 +57,8 @@ To test whether you understand how the class works, create two nodes on coordina
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 mm.Node.clear()
 
 node1 #= mm.Node(YOUR CODE HERE
@@ -120,7 +107,7 @@ Here the class describes an element combining extension and Euler-Bernoulli bend
 
 However, the implementation is incomplete:
 - The transformation matrix is missing in `__init__`, which is given in [](../lecture1/transformations.md). Make sure you take into account that a positive $\Delta z$ with a positive $\Delta x$ gives a negative angle $\alpha$. Make use of `numpy.arctan2` to return the angle between $-\pi$ and $\pi$, `numpy.arctan` returns an angle between $-\cfrac{\pi}{2}$ and $-\cfrac{\pi}{2}$, and therefore cannot distinguish between all four quadrants.
-- The correct stiffness matrix for this extension-bending element coordinate system is missing in `stiffness`. You can derive the stiffness matrix yourself using pen and paper, SymPy or Maple, or copy the given stiffness matrix from [](../lecture1/other_elements.ipynb).
+- The correct stiffness matrix for this extension-bending element coordinate system is missing in `stiffness`. You can derive the stiffness matrix yourself using pen and paper, SymPy or Maple, or copy the given stiffness matrix from [](../lecture1/other_elements.md).
 - We keep the functions which add a distributed load and compute the moments / displacements untouched for this week. Next week we'll implement those as well.
 
 ```{exercise} Workshop 1 - 2.1
@@ -135,6 +122,8 @@ Add the missing pieces to the code in `./matrixmethod/elements.py`, before you p
 Whenever you make changes to your code in the `./matrixmethod/` folder, you need to reimport those. Instead of restarting the kernel, we use some magic ipython commands. Run the cell below once. Consequently, whenever you save your changes in one of the `.py`-files, it's automatically reloaded.
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 %load_ext autoreload
 %autoreload 2
 ```
@@ -149,11 +138,15 @@ Do the matrices match with what you'd expect?
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 mm.Node.clear()
 mm.Element.clear()
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #YOUR CODE HERE
 
 elem #= mm.Element(#YOUR CODE HERE
@@ -179,6 +172,8 @@ Do the matrices match with what you'd expect?
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #YOUR CODE HERE
 ```
 
@@ -195,6 +190,8 @@ Do the matrices match with what you'd expect?
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #YOUR CODE HERE
 ```
 
@@ -211,6 +208,8 @@ Do the matrices match with what you'd expect?
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #YOUR CODE HERE
 ```
 
@@ -227,6 +226,8 @@ Check your answer using pen and paper. Tip: make a drawing instead of doing all 
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #YOUR CODE HERE
 ```
 
@@ -238,8 +239,6 @@ Check your answer using pen and paper. Tip: make a drawing instead of doing all 
 ```
 
 ```{code-cell} ipython3
-:tags: [thebe-init]
-
 print(np.matmul(elem.T,np.array([0,0,0,np.sqrt(3),1,0])))
 ```
 
@@ -276,6 +275,8 @@ Take the inclined element of exercise 2.5 and a bending stiffness of $1$. What h
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #YOUR CODE HERE
 
 con = mm.Constrainer()
@@ -308,7 +309,7 @@ With $EA = 1000$, $F = 100$ and $L = 1$.
 Use the code blocks below to set up and solve this problem using the classes above. The steps to follow are outlined below and short explanations/hints are given. Once you have a solution for the horizontal displacement of the node at the right end of the bar, compare it to the analytical solution you obtained in the first half of the course.
 
 ```{code-cell} ipython3
-:tags: [thebe-init]
+:tags: [skip-execution]
 
 mm.Node.clear()
 mm.Element.clear()
@@ -322,6 +323,8 @@ Create two nodes here. You can store them on a `list` or simply create them as t
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #YOUR CODE HERE
 ```
 
@@ -336,6 +339,8 @@ Here we only have a single element, so there is no need to store it in a `list` 
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #YOUR CODE HERE
 ```
 
@@ -352,6 +357,8 @@ You also need to pass the load $F$ on to Node 2. Check the member functions of `
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #YOUR CODE HERE
 ```
 
@@ -366,6 +373,8 @@ Now assemble the global stiffness matrix and force vector. Since we only have on
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #YOUR CODE HERE
 ```
 
@@ -380,6 +389,8 @@ Constrain the problem and solve for nodal displacements.
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #YOUR CODE HERE
 ```
 
@@ -394,6 +405,8 @@ Finally, compare the displacement at the end of the bar with the one coming from
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #EVENTUALLY YOUR CODE HERE
 ```
 
@@ -414,7 +427,7 @@ Choose appropriate values yourself
 When setting up and solving your model, note that we are now interested in $w$ displacements, our load is now vertical and the cross-section property driving our deformation is now $EI$. Good luck!
 
 ```{code-cell} ipython3
-:tags: [thebe-init]
+:tags: [skip-execution]
 
 mm.Node.clear()
 mm.Element.clear()
@@ -428,6 +441,8 @@ Create nodes
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #YOUR CODE HERE
 ```
 
@@ -442,6 +457,8 @@ Create element
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #YOUR CODE HERE
 ```
 
@@ -456,6 +473,8 @@ Set boundary conditions
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #YOUR CODE HERE
 ```
 
@@ -470,6 +489,8 @@ Assemble the system of equations.
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #YOUR CODE HERE
 ```
 
@@ -484,6 +505,8 @@ Constrain the problem and solve for nodal displacements
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #YOUR CODE HERE
 ```
 
@@ -500,6 +523,8 @@ Did your solutions match? If so, your implementation is correct!
 ```
 
 ```{code-cell} ipython3
+:tags: [skip-execution]
+
 #EVENTUALLY YOUR CODE HERE
 ```
 

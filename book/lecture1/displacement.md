@@ -9,7 +9,7 @@ jupytext:
 
 # Recap displacement method with degrees of freedom
 
-In the previous [chapter](./recap.ipynb) you've seen how solving for integration constants because a labour-intensive process for more complicated structures. A way of circumventing that is solving for nodal displacements! You might have seen that before when solving statically indeterminate structures using the displacement method!
+In the previous [chapter](./recap.md) you've seen how solving for integration constants because a labour-intensive process for more complicated structures. A way of circumventing that is solving for nodal displacements! You might have seen that before when solving statically indeterminate structures using the displacement method!
 
 ::::::{topic} Learning objective
 We'll investigate the equivalence between solving structures with the displacement method and the matrix method.

@@ -1,10 +1,8 @@
 title: Matrix Method in statics
 author: Tom van Woudenberg and Iuri Rocha from Delft University of Technology. Built with <a href="https://teachbooks.io">TeachBooks</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener noreferrer"">CC BY 4.0<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt=""><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt=""></a> #add your own name here
 
-execute:
-  execute_notebooks: "off"
-
 only_build_toc_files: true
+exclude_patterns: ["**/*.ipynb"]
 
 html:
   baseurl :  "https://oit.tudelft.nl/CIEM5000/2027/" #Replace this with your own URL
@@ -20,6 +18,12 @@ sphinx:
     thebe_config:
       use_thebe_lite: true
       exclude_patterns: ["**/_*.yml", "**/*.md", "**/*.ipynb", "**/*.pdf", "**/*.svg", "**/*.jpg", "**/*.png", "**/*.vsdx", "**/*.bib", "**/*.zip"]
+    nb_execution_patterns_method: "only_include"
+    nb_execution_includepatterns:
+      - "lecture1/recap.md"
+      - "lecture1/other_elements.md"
+      - "lecture2/postprocessing.md"
+      - "lecture2/fem.md"
     html_theme_options:
       logo:
         text: CIEM5000 - Matrix Method in statics
