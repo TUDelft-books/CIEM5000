@@ -56,7 +56,7 @@ sphinx:
     tud_change_titlesize: false
     myst_links_external_new_tab: true
     myst_linkify_fuzzy_links: false
-    reader_analytics_endpoint: https://book-analytics.t-r-vanwoudenberg.workers.dev
+    reader_analytics_endpoint: https://ciem5000-book-analytics.t-r-vanwoudenberg.workers.dev
           
   extra_extensions:
     - teachbooks_favourites
