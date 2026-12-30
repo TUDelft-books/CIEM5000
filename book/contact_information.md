@@ -1,13 +1,13 @@
 # Contact information 💬
 
-This submodule is taught by Tom van Woudenberg and Iuri Rocha. Please contact us if you've any questions, feedback or when you've personal circumstances which we should know.
+This submodule is taught by Tom van Woudenberg - Verhoef and Iuri Rocha. Please contact us if you've any questions, feedback or when you've personal circumstances which we should know.
 
 ```{figure} figures/Tom.jpg
 :width: 200px
 :align: right
 :class: dark-light
 ```
-## Tom van Woudenberg
+## Tom van Woudenberg - Verhoef
 - Room 6.45
 - 015-2789739
 - T.R.vanWoudenberg@tudelft.nl
