@@ -1,21 +1,29 @@
 title: Matrix Method in statics
 author: Tom van Woudenberg and Iuri Rocha from Delft University of Technology. Built with <a href="https://teachbooks.io">TeachBooks</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener noreferrer"">CC BY 4.0<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt=""><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt=""></a> #add your own name here
 
-execute:
-  execute_notebooks: "off"
-
 only_build_toc_files: true
+exclude_patterns: ["**/*.ipynb"]
 
 html:
   baseurl :  "https://oit.tudelft.nl/CIEM5000/2027/" #Replace this with your own URL
 
 sphinx:
+  local_extensions:
+    image_checker: _ext/
+    html_linkcheck: _ext/
+    changelog_notifications: _ext/
   config:
     html_js_files:
     - https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js
     thebe_config:
       use_thebe_lite: true
       exclude_patterns: ["**/_*.yml", "**/*.md", "**/*.ipynb", "**/*.pdf", "**/*.svg", "**/*.jpg", "**/*.png", "**/*.vsdx", "**/*.bib", "**/*.zip"]
+    nb_execution_patterns_method: "only_include"
+    nb_execution_includepatterns:
+      - "lecture1/recap.md"
+      - "lecture1/other_elements.md"
+      - "lecture2/postprocessing.md"
+      - "lecture2/fem.md"
     html_theme_options:
       logo:
         text: CIEM5000 - Matrix Method in statics
@@ -32,25 +40,28 @@ sphinx:
       announcement: "<p>This book is not the version shared with students. That one is available here <a href='https://oit.tudelft.nl/CIEM5000/2027/' style='color: cyan;'>oit.tudelft.nl/CIEM5000/2026/</a></p>"
     keep_warnings: true
 # END REMOVE-FROM-RELEASE
+    nitpicky: true                                   # Enables warnings for all references where the target cannot be found, configuration part of Sphinx (https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-nitpicky)
     html_show_copyright: false
     html_static_path: ["figures"] # add folders that contain files that need to be included, such as the location of the logo(s)
-    mathjax3_config:
-      chtml: {
-        mtextInheritFont: true # To typeset text within math prettier
-      }
-      tex:
-        macros:
-          "mrm": "\\mathrm"
-          "mymat[1]": "\\left[ \\begin{matrix} #1 \\end{matrix} \\right]"
+    katex_prerender: true
+    katex_inherit_font: true
+    katex_options:
+      macros:
+        "\\mrm": "\\mathrm"
+        "\\mymat": "\\left[ \\begin{matrix} #1 \\end{matrix} \\right]"
+        "\\assembly": "\\mathop{\\mathchoice{\\Large\\mathrm{A}}{\\mathrm{A}}{\\mathrm{A}}{\\mathrm{A}}}\\limits"
+    git_last_updated_timezone: 'Europe/Amsterdam'    # Sets local timezone for last updated date, otherwise uses local time zone of build, configuration part of Sphinx-Last-Updated-by-Git (https://github.com/TeachBooks/sphinx-last-updated-by-git)
+    tippy_enable_mathjax: false
     named_colors_custom_colors: {'cA':[1,113,136],'cB':[195,49,47],'cE':[0,163,144],'cI':[235,114,70]}
     tud_change_titlesize: false
+    myst_links_external_new_tab: true
+    myst_linkify_fuzzy_links: false
           
   extra_extensions:
-    - sphinx.ext.extlinks
     - teachbooks_favourites
     - sphinx_tudelft_theme
     - sphinx_apa_references
-    - sphinx_sticky_margin
+    - teachbooks_katex
 
 bibtex_bibfiles: 
   - references.bib

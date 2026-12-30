@@ -1,7 +1,16 @@
 # first list the packages you wish to download from PyPI
 teachbooks
+jupytext
 
 git+https://github.com/TeachBooks/TeachBooks-Favourites #BUMP
 
 sphinx-tudelft-theme
 sphinx-apa-references
+git+https://github.com/TeachBooks/TeachBooks-KaTeX
+
+matplotlib
+numpy
+sympy
+
+# Install the shared solution package from this repository.
+-e .

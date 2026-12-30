@@ -9,7 +9,7 @@ jupytext:
 
 # Recap displacement method with degrees of freedom
 
-In the previous [chapter](./recap.ipynb) you've seen how solving for integration constants because a labour-intensive process for more complicated structures. A way of circumventing that is solving for nodal displacements! You might have seen that before when solving statically indeterminate structures using the displacement method!
+In the previous [chapter](./recap.md) you've seen how solving for integration constants because a labour-intensive process for more complicated structures. A way of circumventing that is solving for nodal displacements! You might have seen that before when solving statically indeterminate structures using the displacement method!
 
 ::::::{topic} Learning objective
 We'll investigate the equivalence between solving structures with the displacement method and the matrix method.
@@ -51,11 +51,11 @@ These relations can be rewritten as $F_1$ and $F_2$ in terms of $u_2$ so that th
 Using $F^{(1)} = F^{(2)}$ the displacement $u_2$ can now be solved for:
 
 $$
-\begin{align}
+\begin{align*}
 \cfrac{EA_1}{\ell_1} u_2 - \cfrac{\ell_1 q}{2}& = -\cfrac{EA_2}{\ell_2} u_2 + \cfrac{\ell_2 q}{2} \\
 \left(\cfrac{EA_1}{\ell_1} + \cfrac{EA_2}{\ell_2}\right) u_2& = \cfrac{\ell_1 q}{2} + \cfrac{\ell_2 q}{2} \\
 u_2& = \cfrac{\cfrac{\ell_1 q}{2} + \cfrac{\ell_2 q}{2}}{\cfrac{EA_1}{\ell_1} + \cfrac{EA_2}{\ell_2}}
-\end{align}
+\end{align*}
 $$
 
 ## Equivalence with matrix method
