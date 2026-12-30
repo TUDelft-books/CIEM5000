@@ -21,11 +21,6 @@ These pages shows a preview of the assignment. Please work locally on the assign
 
 # Beam
 
-```{custom_download_link} ./beam.md
-:text: ".md:myst"
-:replace_default: "False"
-```
-
 ```{custom_download_link} https://github.com/CIEM5000-TU-Delft/assignments_2027
 :text: "Repository practice assignments"
 :replace_default: "False"
@@ -56,17 +51,7 @@ With:
 Solve this problem.
 
 ```{code-cell} ipython3
-:tags: [thebe-remove-input-init, disable-execution-page]
-
-import matplotlib as plt
-import numpy as np
-sys.path.insert(1, '/matrixmethod_solution')
-import matrixmethod_solution as mm
-%config InlineBackend.figure_formats = ['svg']
-```
-
-```{code-cell} ipython3
-:tags: [disable-execution-cell]
+:tags: [disable-execution-page]
 
 import numpy as np
 import matplotlib as plt

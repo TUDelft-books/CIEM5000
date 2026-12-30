@@ -7,7 +7,7 @@ cd "$SCRIPT_DIR"
 CONF="book/conf.py"
 EXTENSION_PATH="sys.path.insert(0, os.path.join(os.path.dirname(__file__), '_ext'))"
 
-jupytext --sync **/**/*.ipynb
+bash "$SCRIPT_DIR/jupytext.sh"
 
 jupyter-book config sphinx book/
 
