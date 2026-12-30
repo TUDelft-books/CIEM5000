@@ -48,74 +48,26 @@ $$\begin{align*} -\sum_e\mathbf{f}^e + \mathbf{f}_\text{nodal}& = \mathbf{0}\\
 
 This means that we can calculate all the equivalent nodal loads separately and add them to the nodal loads. Please note that all these forces should be in the global coordinate system: $\cA{\mathbf{f}_\mathrm{eq}} = \mathbf{T}^\mathrm{T}\cB{\bar{\mathbf{f}}_\mathrm{eq}}$
 
-## Force-displacement relations using conservation of work
+## Point load
+Let's consider another example in which the application of the differential equations are not trivial: we'll introduce a discontinuous force in the form of a point load halfway a bending element. This discontinuity can be modelled as two separate fields, each with their own differential equation, or using discontinuous function.
 
-### Point load
-Let's consider another example in which the application of the differential equations are not trivial: we'll introduce a discontinuous force in the form of a point load halfway the element. We'll compare this with the same element loaded by vertical forces and bending moments at the ends:
-
-```{figure} eqwork3.svg
-:name: eqwork3
-:align: center
-
-Single extension element with point load $P$ halfway in comparison to element loaded by vertical forces and bending moments at the ends 
-```
-
-The conservation of work states that the work done by the force $P$ should be equal to the force done by the forces $\cA{F_1^{eq}}$, $\cE{F_2^{eq}}$, $\cB{T_1^{eq}}$ and $\cI{T_2^{eq}}$: $W_P$ = $W_{eq}$
-
-To ease the calculation, we'll split the displacement in four cubic shape functions (cubic is justified because with $q=0$ a cubic displacement function is found). Each shape function will have a displacement of $1$ in direction of each of the four edge forces ($\cA{w_1}$, $\cE{\varphi_1}$, $\cB{w_2}$ and $\cI{\varphi_2}$):
-
-```{figure} shape_functions.svg
-:name: shape_functions
-:align: center
-
-Four shape functions
-```
-
-The shape functions have the following function:
-
-$$
-w(x) = 
-	    \cA{\underbrace{\left(\cfrac{2x^3}{\ell^3}-\cfrac{3x^2}{\ell^2}+1\right)}_{s_1}w_1} +
-	    \cE{\underbrace{\left(-\cfrac{x^3}{\ell^2}+\cfrac{2x^2}{\ell}-x\right)}_{s_2}\varphi_1} +
-	    \cB{\underbrace{\left(-\cfrac{2x^3}{\ell^3}+\cfrac{3x^2}{\ell^2}\right)}_{s_3}w_2} +
-	    \cI{\underbrace{\left(-\cfrac{x^3}{\ell^2}+\cfrac{x^2}{\ell}\right)}_{s_4}\varphi_2}
-$$
-
-Consequently, the work $W_{eq}$ can be splitted in four independent terms easing the calculation, which can be compared to the same terms in $W_P$.
-
-The work performed by the edge forces equals:
-
-$$ W_{eq} = 
-	    \cA{F^\mrm{eq}_1w_1} +
-	    \cE{T^\mrm{eq}_1\varphi_1} +
-	    \cB{F^\mrm{eq}_2w_2} + 
-	    \cI{T^\mrm{eq}_2\varphi_2}$$
-
-The work performed by $P$ (under the same displacement) is:
-
-$$W_P = P\ w\left(\frac{\ell}{2}\right) = 
-	  \cA{P\ s_1\left(\frac{\ell}{2}\right) \ w_1} +
-	  \cE{P\ s_2\left(\frac{\ell}{2}\right) \ \varphi_1} +
-	  \cB{P\ s_3\left(\frac{\ell}{2}\right) \ w_2} +
-	  \cI{P\ s_4\left(\frac{\ell}{2}\right) \ \varphi_2}$$
-
-Enforcing $W_F = W_q$ and isolating terms gives:
+This leads to:
 
 $$
 \mathbf{f}_\mrm{eq}
 	    =
 	    \begin{bmatrix}
-	      \cA{F^\mrm{eq}_1}\\[10pt]
-	      \cE{T^\mrm{eq}_1}\\[10pt]
-	      \cB{F^\mrm{eq}_2}\\[10pt]
-	      \cI{T^\mrm{eq}_2}\\
+	      F^\mrm{eq}_1\\[10pt]
+	      T^\mrm{eq}_1\\[10pt]
+	      F^\mrm{eq}_2\\[10pt]
+	      T^\mrm{eq}_2\\
 	    \end{bmatrix}
 	    =
 	    \begin{bmatrix}
-	      \cA{\cfrac{P}{2}}     \\
-	      \cE{-\cfrac{P\ell}{8}}\\
-	      \cB{\cfrac{P}{2}}     \\
-	      \cI{\cfrac{P\ell}{8}} \\
+	      \cfrac{P}{2}     \\
+	      -\cfrac{P\ell}{8}\\
+	      \cfrac{P}{2}     \\
+	      \cfrac{P\ell}{8} \\
 	    \end{bmatrix}
 $$
 
@@ -124,29 +76,21 @@ In the local coordinate system.
 ### Distributed load
 The same can be done for a distributed load:
 
-$$W_q = \int_\ell q \ w(x)\mrm{d}x = 
-	  \cA{\int_\ell q \ s_1(x)\mrm{d}x \ w_1} +
-	  \cE{\int_\ell q \ s_2(x)\mrm{d}x \ \varphi_1} +
-	  \cB{\int_\ell q \ s_3(x)\mrm{d}x \ w_2} +
-	  \cI{\int_\ell q \ s_4(x)\mrm{d}x \ \varphi_2}$$
-
-Leading to:
-
 $$
 \mathbf{f}_\mrm{eq}
 	    =
 	    \begin{bmatrix}
-	      \cA{F^\mrm{eq}_1}\\[10pt]
-	      \cE{T^\mrm{eq}_1}\\[10pt]
-	      \cB{F^\mrm{eq}_2}\\[10pt]
-	      \cI{T^\mrm{eq}_2}\\
+	      F^\mrm{eq}_1\\[10pt]
+	      T^\mrm{eq}_1\\[10pt]
+	      F^\mrm{eq}_2\\[10pt]
+	      T^\mrm{eq}_2\\
 	    \end{bmatrix}
 	    =
 	    \begin{bmatrix}
-	      \cA{\cfrac{q\ell}{2}}     \\
-	      \cE{-\cfrac{q\ell^2}{12}} \\
-	      \cB{\cfrac{q\ell}{2}}   \\
-	      \cI{\cfrac{q\ell^2}{12}} \\
+	      \cfrac{q\ell}{2}     \\
+	      -\cfrac{q\ell^2}{12} \\
+	      \cfrac{q\ell}{2}     \\
+	      \cfrac{q\ell^2}{12}  \\
 	    \end{bmatrix}
 $$
 
