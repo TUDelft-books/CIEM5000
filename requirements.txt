@@ -7,6 +7,7 @@ git+https://github.com/TeachBooks/TeachBooks-Favourites #BUMP
 sphinx-tudelft-theme
 sphinx-apa-references
 git+https://github.com/TeachBooks/TeachBooks-KaTeX
+sphinx-reader-analytics @ git+https://github.com/omarkammouh/sphinx-reader-analytics
 
 matplotlib
 numpy
